@@ -18,6 +18,12 @@
 | Learning to See in the Dark | [阅读报告](RAW图像去噪/Learning%20to%20See%20in%20the%20Dark_arXiv/Learning%20to%20See%20in%20the%20Dark_arXiv.md) | [简要总结](RAW图像去噪/Learning%20to%20See%20in%20the%20Dark_arXiv/Learning%20to%20See%20in%20the%20Dark_arXiv_sample.md) |
 | Rethinking Reconstruction and Denoising in the Dark | [阅读报告](RAW图像去噪/Rethinking%20Reconstruction%20and%20Denoising%20in%20the%20Dark-%20New%20Perspective,%20General%20Architecture%20and%20Beyond_CVPR2025/Rethinking%20Reconstruction%20and%20Denoising%20in%20the%20Dark-%20New%20Perspective,%20General%20Architecture%20and%20Beyond_CVPR2025.md) | [简要总结](RAW图像去噪/Rethinking%20Reconstruction%20and%20Denoising%20in%20the%20Dark-%20New%20Perspective,%20General%20Architecture%20and%20Beyond_CVPR2025/Rethinking%20Reconstruction%20and%20Denoising%20in%20the%20Dark-%20New%20Perspective,%20General%20Architecture%20and%20Beyond_CVPR2025_sample.md) |
 
+### Raw 图像恢复
+
+| 论文 | 完整报告 | 简要总结 |
+| --- | --- | --- |
+| Learning to See in the Extremely Dark | [阅读报告](Raw图像恢复/Learning%20to%20See%20in%20the%20Extremely%20Dark_ICCV2025/Learning%20to%20See%20in%20the%20Extremely%20Dark_ICCV2025.md) | [简要总结](Raw图像恢复/Learning%20to%20See%20in%20the%20Extremely%20Dark_ICCV2025/Learning%20to%20See%20in%20the%20Extremely%20Dark_ICCV2025_sample.md) |
+
 ### 图像恢复
 
 | 论文 | 完整报告 | 简要总结 |
@@ -51,6 +57,7 @@
 | Fast Image Super-Resolution via Consistency Rectified Flow | [阅读报告](图像超分/Fast%20Image%20Super-Resolution%20via%20Consistency%20Rectified%20Flow_ICCV2025/Fast%20Image%20Super-Resolution%20via%20Consistency%20Rectified%20Flow_ICCV2025.md) | [简要总结](图像超分/Fast%20Image%20Super-Resolution%20via%20Consistency%20Rectified%20Flow_ICCV2025/Fast%20Image%20Super-Resolution%20via%20Consistency%20Rectified%20Flow_ICCV2025_sample.md) |
 | Real-ESRGAN: Training Real-World Blind Super-Resolution | [阅读报告](图像超分/Real-ESRGAN%20Training%20Real-World%20Blind%20Super-Resolution_ICCVW2021/Real-ESRGAN%20Training%20Real-World%20Blind%20Super-Resolution_ICCVW2021.md) | [简要总结](图像超分/Real-ESRGAN%20Training%20Real-World%20Blind%20Super-Resolution_ICCVW2021/Real-ESRGAN%20Training%20Real-World%20Blind%20Super-Resolution_ICCVW2021_sample.md) |
 | VOSR: A Vision-Only Generative Model for Image Super-Resolution | [阅读报告](图像超分/VOSR-%20A%20Vision-Only%20Generative%20Model%20for%20Image%20Super-Resolution_CVPR2026/VOSR-%20A%20Vision-Only%20Generative%20Model%20for%20Image%20Super-Resolution_CVPR2026.md) | [简要总结](图像超分/VOSR-%20A%20Vision-Only%20Generative%20Model%20for%20Image%20Super-Resolution_CVPR2026/VOSR-%20A%20Vision-Only%20Generative%20Model%20for%20Image%20Super-Resolution_CVPR2026_sample.md) |
+| TEASR: Training-Efficient Any-Step Diffusion Transformer for Real-World Image Super-Resolution | [阅读报告](图像超分/TEASR-%20Training-Efficient%20Any-Step%20Diffusion%20Transformer%20for%20Real-World%20Image%20Super-Resolution_ECCV2026/TEASR-%20Training-Efficient%20Any-Step%20Diffusion%20Transformer%20for%20Real-World%20Image%20Super-Resolution_ECCV2026.md) | [简要总结](图像超分/TEASR-%20Training-Efficient%20Any-Step%20Diffusion%20Transformer%20for%20Real-World%20Image%20Super-Resolution_ECCV2026/TEASR-%20Training-Efficient%20Any-Step%20Diffusion%20Transformer%20for%20Real-World%20Image%20Super-Resolution_ECCV2026_sample.md) |
 
 ### 自监督图像去噪
 
@@ -65,13 +72,25 @@
 | Noise2Void: Learning Denoising from Single Noisy Images | [阅读报告](自监督图像去噪/Noise2Void%20-%20Learning%20Denoising%20from%20Single%20Noisy%20Images_CVPR2019/Noise2Void%20-%20Learning%20Denoising%20from%20Single%20Noisy%20Images_CVPR2019.md) | [简要总结](自监督图像去噪/Noise2Void%20-%20Learning%20Denoising%20from%20Single%20Noisy%20Images_CVPR2019/Noise2Void%20-%20Learning%20Denoising%20from%20Single%20Noisy%20Images_CVPR2019_sample.md) |
 | TM-BSN: Triangular-Masked Blind-Spot Network for Real-World Self-Supervised Image Denoising | [阅读报告](自监督图像去噪/TM-BSN-%20Triangular-Masked%20Blind-Spot%20Network%20for%20Real-World%20Self-Supervised%20Image%20Denoising_CVPR2026/TM-BSN-%20Triangular-Masked%20Blind-Spot%20Network%20for%20Real-World%20Self-Supervised%20Image%20Denoising_CVPR2026.md) | [简要总结](自监督图像去噪/TM-BSN-%20Triangular-Masked%20Blind-Spot%20Network%20for%20Real-World%20Self-Supervised%20Image%20Denoising_CVPR2026/TM-BSN-%20Triangular-Masked%20Blind-Spot%20Network%20for%20Real-World%20Self-Supervised%20Image%20Denoising_CVPR2026_sample.md) |
 
+### 智能构图
+
+| 论文 | 完整报告 | 简要总结 |
+| --- | --- | --- |
+| PhotoFramer: Multi-modal Image Composition Instruction | [阅读报告（含全部正文与补充图表）](%E6%99%BA%E8%83%BD%E6%9E%84%E5%9B%BE/PhotoFramer-%20Multi-modal%20Image%20Composition%20Instruction_CVPR2026/PhotoFramer-%20Multi-modal%20Image%20Composition%20Instruction_CVPR2026.md) | [简要总结](%E6%99%BA%E8%83%BD%E6%9E%84%E5%9B%BE/PhotoFramer-%20Multi-modal%20Image%20Composition%20Instruction_CVPR2026/PhotoFramer-%20Multi-modal%20Image%20Composition%20Instruction_CVPR2026_sample.md) |
+| Aesthetic Camera Viewpoint Suggestion with 3D Aesthetic Field | [阅读报告](%E6%99%BA%E8%83%BD%E6%9E%84%E5%9B%BE/Aesthetic%20Camera%20Viewpoint%20Suggestion%20with%203D%20Aesthetic%20Field_CVPR2026/Aesthetic%20Camera%20Viewpoint%20Suggestion%20with%203D%20Aesthetic%20Field_CVPR2026.md) | [简要总结](%E6%99%BA%E8%83%BD%E6%9E%84%E5%9B%BE/Aesthetic%20Camera%20Viewpoint%20Suggestion%20with%203D%20Aesthetic%20Field_CVPR2026/Aesthetic%20Camera%20Viewpoint%20Suggestion%20with%203D%20Aesthetic%20Field_CVPR2026_sample.md) |
+| CROP: Expert-Aligned Image Cropping via Compositional Reasoning and Optimizing Preference | [阅读报告（含注意力证据与视觉增强数据分析）](智能构图/CROP-%20Expert-Aligned%20Image%20Cropping%20via%20Compositional%20Reasoning%20and%20Optimizing%20Preference_arXiv/CROP-%20Expert-Aligned%20Image%20Cropping%20via%20Compositional%20Reasoning%20and%20Optimizing%20Preference_arXiv.md) | [简要总结](智能构图/CROP-%20Expert-Aligned%20Image%20Cropping%20via%20Compositional%20Reasoning%20and%20Optimizing%20Preference_arXiv/CROP-%20Expert-Aligned%20Image%20Cropping%20via%20Compositional%20Reasoning%20and%20Optimizing%20Preference_arXiv_sample.md) |
+| Discrete Annotation, Continuous Preference: Rethinking Supervision for Accurate and Generalizable Aesthetic Image Cropping | [阅读报告（含 CPF 公式详解）](%E6%99%BA%E8%83%BD%E6%9E%84%E5%9B%BE/Discrete%20Annotation%2C%20Continuous%20Preference-%20Rethinking%20Supervision%20for%20Accurate%20and%20Generalizable%20Aesthetic%20Image%20Cropping_arXiv/Discrete%20Annotation%2C%20Continuous%20Preference-%20Rethinking%20Supervision%20for%20Accurate%20and%20Generalizable%20Aesthetic%20Image%20Cropping_arXiv.md) | [简要总结](%E6%99%BA%E8%83%BD%E6%9E%84%E5%9B%BE/Discrete%20Annotation%2C%20Continuous%20Preference-%20Rethinking%20Supervision%20for%20Accurate%20and%20Generalizable%20Aesthetic%20Image%20Cropping_arXiv/Discrete%20Annotation%2C%20Continuous%20Preference-%20Rethinking%20Supervision%20for%20Accurate%20and%20Generalizable%20Aesthetic%20Image%20Cropping_arXiv_sample.md) |
+| The 1st PortraitCraft Challenge: Portrait Composition Understanding and Generation | [阅读报告](%E6%99%BA%E8%83%BD%E6%9E%84%E5%9B%BE/The%201st%20PortraitCraft%20Challenge-%20A%20CVPR%202026%20Workshop%20Competition%20on%20Portrait%20Composition%20Understanding%20and%20Generation_CVPR2026/The%201st%20PortraitCraft%20Challenge-%20A%20CVPR%202026%20Workshop%20Competition%20on%20Portrait%20Composition%20Understanding%20and%20Generation_CVPR2026.md) | [简要总结](%E6%99%BA%E8%83%BD%E6%9E%84%E5%9B%BE/The%201st%20PortraitCraft%20Challenge-%20A%20CVPR%202026%20Workshop%20Competition%20on%20Portrait%20Composition%20Understanding%20and%20Generation_CVPR2026/The%201st%20PortraitCraft%20Challenge-%20A%20CVPR%202026%20Workshop%20Competition%20on%20Portrait%20Composition%20Understanding%20and%20Generation_CVPR2026_sample.md) |
+| ShutterMuse: Capture-Time Photography Guidance with MLLMs | [阅读报告（含源码与梯度分析）](智能构图/ShutterMuse-%20Capture-Time%20Photography%20Guidance%20with%20MLLMs_arXiv/ShutterMuse-%20Capture-Time%20Photography%20Guidance%20with%20MLLMs_arXiv.md) | [简要总结](智能构图/ShutterMuse-%20Capture-Time%20Photography%20Guidance%20with%20MLLMs_arXiv/ShutterMuse-%20Capture-Time%20Photography%20Guidance%20with%20MLLMs_arXiv_sample.md) |
+| Venus: Benchmarking and Empowering Multimodal Large Language Models for Aesthetic Guidance and Cropping | [阅读报告（含裁剪坐标与数据组织源码分析）](%E6%99%BA%E8%83%BD%E6%9E%84%E5%9B%BE/Venus-%20Benchmarking%20and%20Empowering%20Multimodal%20Large%20Language%20Models%20for%20Aesthetic%20Guidance%20and%20Cropping_CVPR2026/Venus-%20Benchmarking%20and%20Empowering%20Multimodal%20Large%20Language%20Models%20for%20Aesthetic%20Guidance%20and%20Cropping_CVPR2026.md) | [简要总结](%E6%99%BA%E8%83%BD%E6%9E%84%E5%9B%BE/Venus-%20Benchmarking%20and%20Empowering%20Multimodal%20Large%20Language%20Models%20for%20Aesthetic%20Guidance%20and%20Cropping_CVPR2026/Venus-%20Benchmarking%20and%20Empowering%20Multimodal%20Large%20Language%20Models%20for%20Aesthetic%20Guidance%20and%20Cropping_CVPR2026_sample.md) |
+
+
 ## 其他分类
 
 以下分类目录已建立，但目前尚未整理出 Markdown 阅读报告：
 
 - [低光成像](低光成像/)
 - [目标检测](目标检测/)
-- [智能构图](智能构图/)
 - [ISP 与噪声建模](ISP与噪声建模/)
 
 ### 图像质量评估
