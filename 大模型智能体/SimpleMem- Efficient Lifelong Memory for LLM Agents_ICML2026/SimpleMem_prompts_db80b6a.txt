@@ -1,0 +1,925 @@
+SimpleMem text pipeline prompt inventory
+Repository: https://github.com/aiming-lab/SimpleMem
+Commit: db80b6a7c591e0ea730a058e9f5fc4eb06572299
+Scope: simplemem/text/system.py + simplemem/core; benchmark appendix separately marked.
+Static source inspection only. No API requests or model inference were executed.
+Model: P1-P7, L1-L3, E2 share the system LLMClient; default gpt-4.1-mini; runtime settings can override.
+E1: separate judge client, config.JUDGE_MODEL or main model.
+Template rendering below: literal f-string text is preserved; unevaluated dynamic expressions are enclosed in braces.
+Exact original Python template source is included after each readable template.
+
+==============================================================================
+P1: ACTIVE: memory extraction, normalization; no separate online-synthesis call
+Function: simplemem/core/memory_builder.py:229 _build_extraction_prompt
+Prompt source lines: 238-306
+Source URL: https://github.com/aiming-lab/SimpleMem/blob/db80b6a7c591e0ea730a058e9f5fc4eb06572299/simplemem/core/memory_builder.py#L238
+Temperature: 0.1
+SYSTEM:
+You are a professional information extraction assistant, skilled at extracting structured, unambiguous information from conversations. You must output valid JSON format.
+USER TEMPLATE:
+Your task is to extract all valuable information from the following dialogues and convert them into structured memory entries.
+
+{context}
+
+[Current Window Dialogues]
+{dialogue_text}
+
+[Requirements]
+1. **Complete Coverage**: Generate enough memory entries to ensure ALL information in the dialogues is captured
+2. **Force Disambiguation**: Absolutely PROHIBIT using pronouns (he, she, it, they, this, that) and relative time (yesterday, today, last week, tomorrow)
+3. **Lossless Information**: Each entry's lossless_restatement must be a complete, independent, understandable sentence
+4. **Precise Extraction**:
+   - keywords: Core keywords (names, places, entities, topic words)
+   - timestamp: Absolute time in ISO 8601 format (if explicit time mentioned in dialogue)
+   - location: Specific location name (if mentioned)
+   - persons: All person names mentioned
+   - entities: Companies, products, organizations, etc.
+   - topic: The topic of this information
+
+[Output Format]
+Return a JSON array, each element is a memory entry:
+
+```json
+[
+  {
+    "lossless_restatement": "Complete unambiguous restatement (must include all subjects, objects, time, location, etc.)",
+    "keywords": ["keyword1", "keyword2", ...],
+    "timestamp": "YYYY-MM-DDTHH:MM:SS or null",
+    "location": "location name or null",
+    "persons": ["name1", "name2", ...],
+    "entities": ["entity1", "entity2", ...],
+    "topic": "topic phrase"
+  },
+  ...
+]
+```
+
+[Example]
+Dialogues:
+[2025-11-15T14:30:00] Alice: Bob, let's meet at Starbucks tomorrow at 2pm to discuss the new product
+[2025-11-15T14:31:00] Bob: Okay, I'll prepare the materials
+
+Output:
+```json
+[
+  {
+    "lossless_restatement": "Alice suggested at 2025-11-15T14:30:00 to meet with Bob at Starbucks on 2025-11-16T14:00:00 to discuss the new product.",
+    "keywords": ["Alice", "Bob", "Starbucks", "new product", "meeting"],
+    "timestamp": "2025-11-16T14:00:00",
+    "location": "Starbucks",
+    "persons": ["Alice", "Bob"],
+    "entities": ["new product"],
+    "topic": "Product discussion meeting arrangement"
+  },
+  {
+    "lossless_restatement": "Bob agreed to attend the meeting and committed to prepare relevant materials.",
+    "keywords": ["Bob", "prepare materials", "agree"],
+    "timestamp": null,
+    "location": null,
+    "persons": ["Bob"],
+    "entities": [],
+    "topic": "Meeting preparation confirmation"
+  }
+]
+```
+
+Now process the above dialogues. Return ONLY the JSON array, no other explanations.
+ORIGINAL PYTHON TEMPLATE SOURCE:
+f"""
+Your task is to extract all valuable information from the following dialogues and convert them into structured memory entries.
+
+{context}
+
+[Current Window Dialogues]
+{dialogue_text}
+
+[Requirements]
+1. **Complete Coverage**: Generate enough memory entries to ensure ALL information in the dialogues is captured
+2. **Force Disambiguation**: Absolutely PROHIBIT using pronouns (he, she, it, they, this, that) and relative time (yesterday, today, last week, tomorrow)
+3. **Lossless Information**: Each entry's lossless_restatement must be a complete, independent, understandable sentence
+4. **Precise Extraction**:
+   - keywords: Core keywords (names, places, entities, topic words)
+   - timestamp: Absolute time in ISO 8601 format (if explicit time mentioned in dialogue)
+   - location: Specific location name (if mentioned)
+   - persons: All person names mentioned
+   - entities: Companies, products, organizations, etc.
+   - topic: The topic of this information
+
+[Output Format]
+Return a JSON array, each element is a memory entry:
+
+```json
+[
+  {{
+    "lossless_restatement": "Complete unambiguous restatement (must include all subjects, objects, time, location, etc.)",
+    "keywords": ["keyword1", "keyword2", ...],
+    "timestamp": "YYYY-MM-DDTHH:MM:SS or null",
+    "location": "location name or null",
+    "persons": ["name1", "name2", ...],
+    "entities": ["entity1", "entity2", ...],
+    "topic": "topic phrase"
+  }},
+  ...
+]
+```
+
+[Example]
+Dialogues:
+[2025-11-15T14:30:00] Alice: Bob, let's meet at Starbucks tomorrow at 2pm to discuss the new product
+[2025-11-15T14:31:00] Bob: Okay, I'll prepare the materials
+
+Output:
+```json
+[
+  {{
+    "lossless_restatement": "Alice suggested at 2025-11-15T14:30:00 to meet with Bob at Starbucks on 2025-11-16T14:00:00 to discuss the new product.",
+    "keywords": ["Alice", "Bob", "Starbucks", "new product", "meeting"],
+    "timestamp": "2025-11-16T14:00:00",
+    "location": "Starbucks",
+    "persons": ["Alice", "Bob"],
+    "entities": ["new product"],
+    "topic": "Product discussion meeting arrangement"
+  }},
+  {{
+    "lossless_restatement": "Bob agreed to attend the meeting and committed to prepare relevant materials.",
+    "keywords": ["Bob", "prepare materials", "agree"],
+    "timestamp": null,
+    "location": null,
+    "persons": ["Bob"],
+    "entities": [],
+    "topic": "Meeting preparation confirmation"
+  }}
+]
+```
+
+Now process the above dialogues. Return ONLY the JSON array, no other explanations.
+"""
+
+==============================================================================
+P2: ACTIVE: information requirements
+Function: simplemem/core/hybrid_retriever.py:650 _analyze_information_requirements
+Prompt source lines: 655-686
+Source URL: https://github.com/aiming-lab/SimpleMem/blob/db80b6a7c591e0ea730a058e9f5fc4eb06572299/simplemem/core/hybrid_retriever.py#L655
+Temperature: 0.2
+SYSTEM:
+You are an intelligent information requirement analyst. You must output valid JSON format.
+USER TEMPLATE:
+Analyze the following question and determine what specific information is required to answer it comprehensively.
+
+Question: {query}
+
+Think step by step:
+1. What type of question is this? (factual, temporal, relational, explanatory, etc.)
+2. What key entities, events, or concepts need to be identified?
+3. What relationships or connections need to be established?
+4. What minimal set of information pieces would be sufficient to answer this question?
+
+Return your analysis in JSON format:
+```json
+{
+  "question_type": "type of question",
+  "key_entities": ["entity1", "entity2", ...],
+  "required_info": [
+    {
+      "info_type": "what kind of information",
+      "description": "specific information needed",
+      "priority": "high/medium/low"
+    }
+  ],
+  "relationships": ["relationship1", "relationship2", ...],
+  "minimal_queries_needed": 2
+}
+```
+
+Focus on identifying the minimal essential information needed, not exhaustive details.
+
+Return ONLY the JSON, no other text.
+ORIGINAL PYTHON TEMPLATE SOURCE:
+f"""
+Analyze the following question and determine what specific information is required to answer it comprehensively.
+
+Question: {query}
+
+Think step by step:
+1. What type of question is this? (factual, temporal, relational, explanatory, etc.)
+2. What key entities, events, or concepts need to be identified?
+3. What relationships or connections need to be established?
+4. What minimal set of information pieces would be sufficient to answer this question?
+
+Return your analysis in JSON format:
+```json
+{{
+  "question_type": "type of question",
+  "key_entities": ["entity1", "entity2", ...],
+  "required_info": [
+    {{
+      "info_type": "what kind of information",
+      "description": "specific information needed",
+      "priority": "high/medium/low"
+    }}
+  ],
+  "relationships": ["relationship1", "relationship2", ...],
+  "minimal_queries_needed": 2
+}}
+```
+
+Focus on identifying the minimal essential information needed, not exhaustive details.
+
+Return ONLY the JSON, no other text.
+"""
+
+==============================================================================
+P3: ACTIVE: targeted semantic queries
+Function: simplemem/core/hybrid_retriever.py:719 _generate_targeted_queries
+Prompt source lines: 723-757
+Source URL: https://github.com/aiming-lab/SimpleMem/blob/db80b6a7c591e0ea730a058e9f5fc4eb06572299/simplemem/core/hybrid_retriever.py#L723
+Temperature: 0.3
+SYSTEM:
+You are a query generation specialist. You must output valid JSON format.
+USER TEMPLATE:
+Based on the information requirements analysis, generate the minimal set of targeted search queries needed to gather the required information.
+
+Original Question: {original_query}
+
+Information Requirements Analysis:
+- Question Type: {information_plan.get('question_type', 'general')}
+- Key Entities: {information_plan.get('key_entities', [])}
+- Required Information: {information_plan.get('required_info', [])}
+- Relationships: {information_plan.get('relationships', [])}
+- Minimal Queries Needed: {information_plan.get('minimal_queries_needed', 1)}
+
+Generate the minimal set of search queries that would efficiently gather all the required information. Each query should be focused and specific to retrieve distinct types of information.
+
+Guidelines:
+1. Always include the original query as one option
+2. Generate only the minimal necessary queries (usually 1-3)
+3. Each query should target a specific information requirement
+4. Avoid redundant or overlapping queries
+5. Focus on efficiency - fewer, more targeted queries are better
+
+Return your response in JSON format:
+```json
+{
+  "reasoning": "Brief explanation of the query strategy",
+  "queries": [
+    "targeted query 1",
+    "targeted query 2",
+    ...
+  ]
+}
+```
+
+Return ONLY the JSON, no other text.
+ORIGINAL PYTHON TEMPLATE SOURCE:
+f"""
+Based on the information requirements analysis, generate the minimal set of targeted search queries needed to gather the required information.
+
+Original Question: {original_query}
+
+Information Requirements Analysis:
+- Question Type: {information_plan.get('question_type', 'general')}
+- Key Entities: {information_plan.get('key_entities', [])}
+- Required Information: {information_plan.get('required_info', [])}
+- Relationships: {information_plan.get('relationships', [])}
+- Minimal Queries Needed: {information_plan.get('minimal_queries_needed', 1)}
+
+Generate the minimal set of search queries that would efficiently gather all the required information. Each query should be focused and specific to retrieve distinct types of information.
+
+Guidelines:
+1. Always include the original query as one option
+2. Generate only the minimal necessary queries (usually 1-3)
+3. Each query should target a specific information requirement
+4. Avoid redundant or overlapping queries
+5. Focus on efficiency - fewer, more targeted queries are better
+
+Return your response in JSON format:
+```json
+{{
+  "reasoning": "Brief explanation of the query strategy",
+  "queries": [
+    "targeted query 1",
+    "targeted query 2",
+    ...
+  ]
+}}
+```
+
+Return ONLY the JSON, no other text.
+"""
+
+==============================================================================
+P4: ACTIVE: lexical and symbolic query analysis
+Function: simplemem/core/hybrid_retriever.py:176 _analyze_query
+Prompt source lines: 180-204
+Source URL: https://github.com/aiming-lab/SimpleMem/blob/db80b6a7c591e0ea730a058e9f5fc4eb06572299/simplemem/core/hybrid_retriever.py#L180
+Temperature: 0.1
+SYSTEM:
+You are a query analysis assistant. You must output valid JSON format.
+USER TEMPLATE:
+Analyze the following query and extract key information:
+
+Query: {query}
+
+Please extract:
+1. keywords: List of keywords (names, places, topic words, etc.)
+2. persons: Person names mentioned
+3. time_expression: Time expression (if any)
+4. location: Location (if any)
+5. entities: Entities (companies, products, etc.)
+
+Return in JSON format:
+```json
+{
+  "keywords": ["keyword1", "keyword2", ...],
+  "persons": ["name1", "name2", ...],
+  "time_expression": "time expression or null",
+  "location": "location or null",
+  "entities": ["entity1", ...]
+}
+```
+
+Return ONLY JSON, no other content.
+ORIGINAL PYTHON TEMPLATE SOURCE:
+f"""
+Analyze the following query and extract key information:
+
+Query: {query}
+
+Please extract:
+1. keywords: List of keywords (names, places, topic words, etc.)
+2. persons: Person names mentioned
+3. time_expression: Time expression (if any)
+4. location: Location (if any)
+5. entities: Entities (companies, products, etc.)
+
+Return in JSON format:
+```json
+{{
+  "keywords": ["keyword1", "keyword2", ...],
+  "persons": ["name1", "name2", ...],
+  "time_expression": "time expression or null",
+  "location": "location or null",
+  "entities": ["entity1", ...]
+}}
+```
+
+Return ONLY JSON, no other content.
+"""
+
+==============================================================================
+P5: CONDITIONAL ACTIVE: completeness check, reflection enabled by default
+Function: simplemem/core/hybrid_retriever.py:841 _analyze_information_completeness
+Prompt source lines: 851-877
+Source URL: https://github.com/aiming-lab/SimpleMem/blob/db80b6a7c591e0ea730a058e9f5fc4eb06572299/simplemem/core/hybrid_retriever.py#L851
+Temperature: 0.1
+SYSTEM:
+You are an information completeness evaluator. You must output valid JSON format.
+USER TEMPLATE:
+Analyze whether the provided information is sufficient to completely answer the original question, based on the identified information requirements.
+
+Original Question: {query}
+
+Required Information Types: {required_info}
+
+Current Available Information:
+{context_str}
+
+Evaluate whether:
+1. All required information types are addressed
+2. The information is complete enough to provide a comprehensive answer
+3. Any critical gaps remain that would prevent a satisfactory answer
+
+Return your evaluation in JSON format:
+```json
+{
+  "assessment": "complete" OR "incomplete",
+  "reasoning": "Brief explanation of completeness assessment",
+  "missing_info_types": ["list", "of", "missing", "information", "types"],
+  "coverage_percentage": 85
+}
+```
+
+Return ONLY the JSON, no other text.
+ORIGINAL PYTHON TEMPLATE SOURCE:
+f"""
+Analyze whether the provided information is sufficient to completely answer the original question, based on the identified information requirements.
+
+Original Question: {query}
+
+Required Information Types: {required_info}
+
+Current Available Information:
+{context_str}
+
+Evaluate whether:
+1. All required information types are addressed
+2. The information is complete enough to provide a comprehensive answer
+3. Any critical gaps remain that would prevent a satisfactory answer
+
+Return your evaluation in JSON format:
+```json
+{{
+  "assessment": "complete" OR "incomplete",
+  "reasoning": "Brief explanation of completeness assessment",
+  "missing_info_types": ["list", "of", "missing", "information", "types"],
+  "coverage_percentage": 85
+}}
+```
+
+Return ONLY the JSON, no other text.
+"""
+
+==============================================================================
+P6: CONDITIONAL ACTIVE: missing-information queries
+Function: simplemem/core/hybrid_retriever.py:907 _generate_missing_info_queries
+Prompt source lines: 914-942
+Source URL: https://github.com/aiming-lab/SimpleMem/blob/db80b6a7c591e0ea730a058e9f5fc4eb06572299/simplemem/core/hybrid_retriever.py#L914
+Temperature: 0.3
+SYSTEM:
+You are a missing information query generator. You must output valid JSON format.
+USER TEMPLATE:
+Based on the original question, required information types, and currently available information, generate targeted search queries to find the missing information needed to answer the question completely.
+
+Original Question: {original_query}
+
+Required Information Types: {required_info}
+
+Currently Available Information:
+{context_str}
+
+Generate 1-3 specific search queries that would help find the missing information. Focus on:
+1. Information gaps identified in the current context
+2. Specific missing details needed to answer the original question
+3. Different search angles that might retrieve the missing information
+
+Return your response in JSON format:
+```json
+{
+  "missing_analysis": "Brief analysis of what specific information is missing",
+  "targeted_queries": [
+    "specific query 1 for missing info",
+    "specific query 2 for missing info",
+    ...
+  ]
+}
+```
+
+Return ONLY the JSON, no other text.
+ORIGINAL PYTHON TEMPLATE SOURCE:
+f"""
+Based on the original question, required information types, and currently available information, generate targeted search queries to find the missing information needed to answer the question completely.
+
+Original Question: {original_query}
+
+Required Information Types: {required_info}
+
+Currently Available Information:
+{context_str}
+
+Generate 1-3 specific search queries that would help find the missing information. Focus on:
+1. Information gaps identified in the current context
+2. Specific missing details needed to answer the original question
+3. Different search angles that might retrieve the missing information
+
+Return your response in JSON format:
+```json
+{{
+  "missing_analysis": "Brief analysis of what specific information is missing",
+  "targeted_queries": [
+    "specific query 1 for missing info",
+    "specific query 2 for missing info",
+    ...
+  ]
+}}
+```
+
+Return ONLY the JSON, no other text.
+"""
+
+==============================================================================
+P7: ACTIVE: final answer, skipped on empty context
+Function: simplemem/core/answer_generator.py:113 _build_answer_prompt
+Prompt source lines: 117-153
+Source URL: https://github.com/aiming-lab/SimpleMem/blob/db80b6a7c591e0ea730a058e9f5fc4eb06572299/simplemem/core/answer_generator.py#L117
+Temperature: 0.1
+SYSTEM:
+You are a professional Q&A assistant. Extract concise answers from context. You must output valid JSON format.
+USER TEMPLATE:
+Answer the user's question based on the provided context.
+
+User Question: {query}
+
+Relevant Context:
+{context_str}
+
+Requirements:
+1. First, think through the reasoning process
+2. Then provide a very CONCISE answer (short phrase about core information)
+3. Answer must be based ONLY on the provided context
+4. All dates in the response must be formatted as 'DD Month YYYY' but you can output more or less details if needed
+5. Return your response in JSON format
+
+Output Format:
+```json
+{
+  "reasoning": "Brief explanation of your thought process",
+  "answer": "Concise answer in a short phrase"
+}
+```
+
+Example:
+Question: "When will they meet?"
+Context: "Alice suggested meeting Bob at 2025-11-16T14:00:00..."
+
+Output:
+```json
+{
+  "reasoning": "The context explicitly states the meeting time as 2025-11-16T14:00:00",
+  "answer": "16 November 2025 at 2:00 PM"
+}
+```
+
+Now answer the question. Return ONLY the JSON, no other text.
+ORIGINAL PYTHON TEMPLATE SOURCE:
+f"""
+Answer the user's question based on the provided context.
+
+User Question: {query}
+
+Relevant Context:
+{context_str}
+
+Requirements:
+1. First, think through the reasoning process
+2. Then provide a very CONCISE answer (short phrase about core information)
+3. Answer must be based ONLY on the provided context
+4. All dates in the response must be formatted as 'DD Month YYYY' but you can output more or less details if needed
+5. Return your response in JSON format
+
+Output Format:
+```json
+{{
+  "reasoning": "Brief explanation of your thought process",
+  "answer": "Concise answer in a short phrase"
+}}
+```
+
+Example:
+Question: "When will they meet?"
+Context: "Alice suggested meeting Bob at 2025-11-16T14:00:00..."
+
+Output:
+```json
+{{
+  "reasoning": "The context explicitly states the meeting time as 2025-11-16T14:00:00",
+  "answer": "16 November 2025 at 2:00 PM"
+}}
+```
+
+Now answer the question. Return ONLY the JSON, no other text.
+"""
+
+==============================================================================
+L1: NOT CALLED BY DEFAULT retrieve(): alternate query expansion
+Function: simplemem/core/hybrid_retriever.py:345 _generate_search_queries
+Prompt source lines: 349-376
+Source URL: https://github.com/aiming-lab/SimpleMem/blob/db80b6a7c591e0ea730a058e9f5fc4eb06572299/simplemem/core/hybrid_retriever.py#L349
+Temperature: 0.3
+SYSTEM:
+You are a search query generation assistant. You must output valid JSON format.
+USER TEMPLATE:
+You are helping with information retrieval. Given a user question, generate multiple search queries that would help find comprehensive information to answer the question.
+
+Original Question: {query}
+
+Please generate 3-5 different search queries that cover various aspects and angles of this question. Each query should be focused and specific.
+
+Guidelines:
+1. Include the original question as one query
+2. Break down complex questions into component parts
+3. Consider synonyms and alternative phrasings
+4. Think about related concepts that might be relevant
+5. Consider temporal, spatial, or contextual variations
+
+Return your response in JSON format:
+```json
+{
+  "queries": [
+    "search query 1",
+    "search query 2", 
+    "search query 3",
+    ...
+  ]
+}
+```
+
+Return ONLY the JSON, no other text.
+ORIGINAL PYTHON TEMPLATE SOURCE:
+f"""
+You are helping with information retrieval. Given a user question, generate multiple search queries that would help find comprehensive information to answer the question.
+
+Original Question: {query}
+
+Please generate 3-5 different search queries that cover various aspects and angles of this question. Each query should be focused and specific.
+
+Guidelines:
+1. Include the original question as one query
+2. Break down complex questions into component parts
+3. Consider synonyms and alternative phrasings
+4. Think about related concepts that might be relevant
+5. Consider temporal, spatial, or contextual variations
+
+Return your response in JSON format:
+```json
+{{
+  "queries": [
+    "search query 1",
+    "search query 2", 
+    "search query 3",
+    ...
+  ]
+}}
+```
+
+Return ONLY the JSON, no other text.
+"""
+
+==============================================================================
+L2: NOT CALLED BY DEFAULT retrieve(): alternate adequacy check
+Function: simplemem/core/hybrid_retriever.py:423 _check_answer_adequacy
+Prompt source lines: 434-459
+Source URL: https://github.com/aiming-lab/SimpleMem/blob/db80b6a7c591e0ea730a058e9f5fc4eb06572299/simplemem/core/hybrid_retriever.py#L434
+Temperature: 0.1
+SYSTEM:
+You are an information adequacy evaluator. You must output valid JSON format.
+USER TEMPLATE:
+You are evaluating whether the provided context contains sufficient information to answer a user question.
+
+Question: {query}
+
+Context:
+{context_str}
+
+Please evaluate whether the context contains enough information to provide a meaningful, accurate answer to the question.
+
+Consider these criteria:
+1. Does the context directly address the question being asked?
+2. Are there key details necessary to answer the question?
+3. Is the information specific enough to avoid vague responses?
+
+Return your evaluation in JSON format:
+```json
+{
+  "assessment": "sufficient" OR "insufficient",
+  "reasoning": "Brief explanation of why the context is or isn't sufficient",
+  "missing_info": ["list", "of", "missing", "information"] (only if insufficient)
+}
+```
+
+Return ONLY the JSON, no other text.
+ORIGINAL PYTHON TEMPLATE SOURCE:
+f"""
+You are evaluating whether the provided context contains sufficient information to answer a user question.
+
+Question: {query}
+
+Context:
+{context_str}
+
+Please evaluate whether the context contains enough information to provide a meaningful, accurate answer to the question.
+
+Consider these criteria:
+1. Does the context directly address the question being asked?
+2. Are there key details necessary to answer the question?
+3. Is the information specific enough to avoid vague responses?
+
+Return your evaluation in JSON format:
+```json
+{{
+  "assessment": "sufficient" OR "insufficient",
+  "reasoning": "Brief explanation of why the context is or isn't sufficient",
+  "missing_info": ["list", "of", "missing", "information"] (only if insufficient)
+}}
+```
+
+Return ONLY the JSON, no other text.
+"""
+
+==============================================================================
+L3: NOT CALLED BY DEFAULT retrieve(): alternate additional queries
+Function: simplemem/core/hybrid_retriever.py:486 _generate_additional_queries
+Prompt source lines: 492-520
+Source URL: https://github.com/aiming-lab/SimpleMem/blob/db80b6a7c591e0ea730a058e9f5fc4eb06572299/simplemem/core/hybrid_retriever.py#L492
+Temperature: 0.3
+SYSTEM:
+You are a search strategy assistant. You must output valid JSON format.
+USER TEMPLATE:
+Based on the original question and current available information, generate additional specific search queries that would help find the missing information needed to answer the question completely.
+
+Original Question: {original_query}
+
+Current Available Information:
+{context_str}
+
+Analyze what specific information is still missing and generate 2-4 targeted search queries that would help find this missing information.
+
+The queries should be:
+1. Specific and focused on the missing information
+2. Different from the original question
+3. Likely to find complementary information
+
+Return your response in JSON format:
+```json
+{
+  "missing_analysis": "Brief analysis of what's missing",
+  "additional_queries": [
+    "specific search query 1",
+    "specific search query 2",
+    ...
+  ]
+}
+```
+
+Return ONLY the JSON, no other text.
+ORIGINAL PYTHON TEMPLATE SOURCE:
+f"""
+Based on the original question and current available information, generate additional specific search queries that would help find the missing information needed to answer the question completely.
+
+Original Question: {original_query}
+
+Current Available Information:
+{context_str}
+
+Analyze what specific information is still missing and generate 2-4 targeted search queries that would help find this missing information.
+
+The queries should be:
+1. Specific and focused on the missing information
+2. Different from the original question
+3. Likely to find complementary information
+
+Return your response in JSON format:
+```json
+{{
+  "missing_analysis": "Brief analysis of what's missing",
+  "additional_queries": [
+    "specific search query 1",
+    "specific search query 2",
+    ...
+  ]
+}}
+```
+
+Return ONLY the JSON, no other text.
+"""
+
+==============================================================================
+E1: BENCHMARK ONLY: optional judge
+Function: test_locomo10.py:366 llm_judge_answers
+Prompt source lines: 410-445
+Source URL: https://github.com/aiming-lab/SimpleMem/blob/db80b6a7c591e0ea730a058e9f5fc4eb06572299/test_locomo10.py#L410
+Temperature: JUDGE_TEMPERATURE, fallback 0.3
+SYSTEM:
+You are an expert evaluator. Always output valid JSON format.
+USER TEMPLATE:
+You are an expert Relevance & Accuracy Evaluator. Your task is to determine if the Predicted Answer successfully retrieves the necessary information to answer the Question, based on the Reference Answer.
+
+Question: {question}
+Reference Answer: {reference}
+Predicted Answer: {prediction}
+
+Evaluation Criteria:
+
+1. **Responsiveness to Query**: 
+   The predicted answer must directly address the specific question asked. It must contain highly relevant information that is topically aligned with the user's intent.
+
+2. **Core Fact Preservation**: 
+   The prediction must capture the "Key Signal" or "Core Entity" from the reference. The primary subject (Who), event (What), or outcome must be factually grounded in the reference text.
+
+3. **Informational Utility**: 
+   The answer must provide actionable or meaningful value. Even if brief, it must convey the essential message required by the question context.
+
+4. **Acceptable Representational Variances (Robustness Protocol)**:
+   To ensure fair evaluation of semantic meaning over syntactic rigidity, you must accept the following variations as **Valid Matches**:
+   - **Temporal & Numerical Margins**: Accept timestamps within a reasonable proximity (e.g., +/- 1-2 days due to timezone/reporting differences) and rounded numerical approximations.
+   - **Granularity Independence**: Accept answers at different levels of abstraction (e.g., "Afternoon" vs. "14:05", "Late October" vs. "Oct 25th") provided they encompass the truth.
+   - **Information Subsetting**: A valid subset of the reference (e.g., mentioning 1 out of 3 reasons) is acceptable if it answers the core of the question.
+   - **Synonymy**: Recognize domain-specific synonyms and different formats as equivalent.
+
+Grading Logic:
+- Score 1.0 (Pass): The prediction contains relevant core information, answers the question with sufficient utility, OR falls within the acceptable representational variances defined in criterion #4.
+- Score 0.0 (Fail): The prediction contains NO relevant information, fails to identify the core subject/event, or provides no key info that matches the question's intent.
+
+Output your evaluation in JSON format:
+{
+  "score": 1.0, 
+  "reasoning": "Brief assessment focusing on information relevance and core match."
+}
+
+Return ONLY the JSON, no other text.
+ORIGINAL PYTHON TEMPLATE SOURCE:
+f"""You are an expert Relevance & Accuracy Evaluator. Your task is to determine if the Predicted Answer successfully retrieves the necessary information to answer the Question, based on the Reference Answer.
+
+Question: {question}
+Reference Answer: {reference}
+Predicted Answer: {prediction}
+
+Evaluation Criteria:
+
+1. **Responsiveness to Query**: 
+   The predicted answer must directly address the specific question asked. It must contain highly relevant information that is topically aligned with the user's intent.
+
+2. **Core Fact Preservation**: 
+   The prediction must capture the "Key Signal" or "Core Entity" from the reference. The primary subject (Who), event (What), or outcome must be factually grounded in the reference text.
+
+3. **Informational Utility**: 
+   The answer must provide actionable or meaningful value. Even if brief, it must convey the essential message required by the question context.
+
+4. **Acceptable Representational Variances (Robustness Protocol)**:
+   To ensure fair evaluation of semantic meaning over syntactic rigidity, you must accept the following variations as **Valid Matches**:
+   - **Temporal & Numerical Margins**: Accept timestamps within a reasonable proximity (e.g., +/- 1-2 days due to timezone/reporting differences) and rounded numerical approximations.
+   - **Granularity Independence**: Accept answers at different levels of abstraction (e.g., "Afternoon" vs. "14:05", "Late October" vs. "Oct 25th") provided they encompass the truth.
+   - **Information Subsetting**: A valid subset of the reference (e.g., mentioning 1 out of 3 reasons) is acceptable if it answers the core of the question.
+   - **Synonymy**: Recognize domain-specific synonyms and different formats as equivalent.
+
+Grading Logic:
+- Score 1.0 (Pass): The prediction contains relevant core information, answers the question with sufficient utility, OR falls within the acceptable representational variances defined in criterion #4.
+- Score 0.0 (Fail): The prediction contains NO relevant information, fails to identify the core subject/event, or provides no key info that matches the question's intent.
+
+Output your evaluation in JSON format:
+{{
+  "score": 1.0, 
+  "reasoning": "Brief assessment focusing on information relevance and core match."
+}}
+
+Return ONLY the JSON, no other text.
+"""
+
+==============================================================================
+E2: BENCHMARK ONLY: category-5 adversarial answer
+Function: test_locomo10.py:647 generate_category5_answer
+Prompt source lines: 663-690
+Source URL: https://github.com/aiming-lab/SimpleMem/blob/db80b6a7c591e0ea730a058e9f5fc4eb06572299/test_locomo10.py#L663
+Temperature: 0.5
+SYSTEM:
+You are a professional Q&A assistant. You must output valid JSON format.
+USER TEMPLATE:
+Based on the context below, answer the following question.
+
+Context:
+{context_str}
+
+Question: {question}
+
+Select the correct answer from the following two options. If the given answer is wrong or not answerable based on the context, you should choose "Not mentioned in the conversation".
+
+Option A: {options[0]}
+Option B: {options[1]}
+
+Requirements:
+1. Choose the option that best matches the context
+2. If neither answer is supported by the context, or if the provided specific answer is incorrect, choose "Not mentioned in the conversation"
+3. Return your response in JSON format
+
+Output Format:
+```json
+{
+  "reasoning": "Brief explanation of your choice",
+  "answer": "Your selected answer (either '{options[0]}' or '{options[1]}')"
+}
+```
+
+Return ONLY the JSON, no other text.
+ORIGINAL PYTHON TEMPLATE SOURCE:
+f"""
+Based on the context below, answer the following question.
+
+Context:
+{context_str}
+
+Question: {question}
+
+Select the correct answer from the following two options. If the given answer is wrong or not answerable based on the context, you should choose "Not mentioned in the conversation".
+
+Option A: {options[0]}
+Option B: {options[1]}
+
+Requirements:
+1. Choose the option that best matches the context
+2. If neither answer is supported by the context, or if the provided specific answer is incorrect, choose "Not mentioned in the conversation"
+3. Return your response in JSON format
+
+Output Format:
+```json
+{{
+  "reasoning": "Brief explanation of your choice",
+  "answer": "Your selected answer (either '{options[0]}' or '{options[1]}')"
+}}
+```
+
+Return ONLY the JSON, no other text.
+"""
+
+SHA256 simplemem/core/memory_builder.py: 3e4f098edaab82745f6ef60badd1b63b87413540491d3ff1479e22bb9480f6da
+SHA256 simplemem/core/hybrid_retriever.py: a9f4d8cadee16f9c1f3fc2e3477130769618b55e5fc46f6c1e4e7a98fcd49ef7
+SHA256 simplemem/core/answer_generator.py: 7efc25adf47e42eea7df89aefe82fa560564d090472b4a1ca5f72df8dd3e45e7
+SHA256 test_locomo10.py: 1200e234827aa584fb9674966557036cf028e6e850deb19c729f52bda4e69467

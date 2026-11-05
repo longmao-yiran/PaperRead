@@ -18,6 +18,12 @@
 | Learning to See in the Dark | [阅读报告](RAW图像去噪/Learning%20to%20See%20in%20the%20Dark_arXiv/Learning%20to%20See%20in%20the%20Dark_arXiv.md) | [简要总结](RAW图像去噪/Learning%20to%20See%20in%20the%20Dark_arXiv/Learning%20to%20See%20in%20the%20Dark_arXiv_sample.md) |
 | Rethinking Reconstruction and Denoising in the Dark | [阅读报告](RAW图像去噪/Rethinking%20Reconstruction%20and%20Denoising%20in%20the%20Dark-%20New%20Perspective,%20General%20Architecture%20and%20Beyond_CVPR2025/Rethinking%20Reconstruction%20and%20Denoising%20in%20the%20Dark-%20New%20Perspective,%20General%20Architecture%20and%20Beyond_CVPR2025.md) | [简要总结](RAW图像去噪/Rethinking%20Reconstruction%20and%20Denoising%20in%20the%20Dark-%20New%20Perspective,%20General%20Architecture%20and%20Beyond_CVPR2025/Rethinking%20Reconstruction%20and%20Denoising%20in%20the%20Dark-%20New%20Perspective,%20General%20Architecture%20and%20Beyond_CVPR2025_sample.md) |
 
+### 低光成像
+
+| 论文 | 完整报告 | 简要总结 |
+| --- | --- | --- |
+| RawMetaDiff: Unlocking Extreme Darkness from Dual-Exposure RAW with Meta-Guided Diffusion | [阅读报告（含双曝光与元数据融合详解）](%E4%BD%8E%E5%85%89%E6%88%90%E5%83%8F/RawMetaDiff-%20Unlocking%20Extreme%20Darkness%20from%20Dual-Exposure%20RAW%20with%20Meta-Guided%20Diffusion_CVPR2026/RawMetaDiff-%20Unlocking%20Extreme%20Darkness%20from%20Dual-Exposure%20RAW%20with%20Meta-Guided%20Diffusion_CVPR2026.md) | [简要总结](%E4%BD%8E%E5%85%89%E6%88%90%E5%83%8F/RawMetaDiff-%20Unlocking%20Extreme%20Darkness%20from%20Dual-Exposure%20RAW%20with%20Meta-Guided%20Diffusion_CVPR2026/RawMetaDiff-%20Unlocking%20Extreme%20Darkness%20from%20Dual-Exposure%20RAW%20with%20Meta-Guided%20Diffusion_CVPR2026_sample.md) |
+
 ### Raw 图像恢复
 
 | 论文 | 完整报告 | 简要总结 |
@@ -38,6 +44,7 @@
 
 | 论文 | 完整报告 | 简要总结 |
 | --- | --- | --- |
+| X2HDR: HDR Image Generation in a Perceptually Uniform Space | [阅读报告（含 RAW/LDR、PU21、条件注入、CFG 及全部图表）](%E5%9B%BE%E5%83%8F%E7%94%9F%E6%88%90/X2HDR-%20HDR%20Image%20Generation%20in%20a%20Perceptually%20Uniform%20Space_NeurIPS2026/X2HDR-%20HDR%20Image%20Generation%20in%20a%20Perceptually%20Uniform%20Space_NeurIPS2026.md) | [简要总结](%E5%9B%BE%E5%83%8F%E7%94%9F%E6%88%90/X2HDR-%20HDR%20Image%20Generation%20in%20a%20Perceptually%20Uniform%20Space_NeurIPS2026/X2HDR-%20HDR%20Image%20Generation%20in%20a%20Perceptually%20Uniform%20Space_NeurIPS2026_sample.md) |
 | Back to Basics: Let Denoising Generative Models Denoise | [阅读报告](图像生成/Back%20to%20Basics-%20Let%20Denoising%20Generative%20Models%20Denoise_arXiv/Back%20to%20Basics-%20Let%20Denoising%20Generative%20Models%20Denoise_arXiv.md) | [简要总结](图像生成/Back%20to%20Basics-%20Let%20Denoising%20Generative%20Models%20Denoise_arXiv/Back%20to%20Basics-%20Let%20Denoising%20Generative%20Models%20Denoise_arXiv_sample.md) |
 
 ### 扩散模型
@@ -85,11 +92,36 @@
 | Venus: Benchmarking and Empowering Multimodal Large Language Models for Aesthetic Guidance and Cropping | [阅读报告（含裁剪坐标与数据组织源码分析）](%E6%99%BA%E8%83%BD%E6%9E%84%E5%9B%BE/Venus-%20Benchmarking%20and%20Empowering%20Multimodal%20Large%20Language%20Models%20for%20Aesthetic%20Guidance%20and%20Cropping_CVPR2026/Venus-%20Benchmarking%20and%20Empowering%20Multimodal%20Large%20Language%20Models%20for%20Aesthetic%20Guidance%20and%20Cropping_CVPR2026.md) | [简要总结](%E6%99%BA%E8%83%BD%E6%9E%84%E5%9B%BE/Venus-%20Benchmarking%20and%20Empowering%20Multimodal%20Large%20Language%20Models%20for%20Aesthetic%20Guidance%20and%20Cropping_CVPR2026/Venus-%20Benchmarking%20and%20Empowering%20Multimodal%20Large%20Language%20Models%20for%20Aesthetic%20Guidance%20and%20Cropping_CVPR2026_sample.md) |
 
 
+### ISP与噪声建模
+
+| 论文 | 完整报告 | 简要总结 |
+| --- | --- | --- |
+| RAW-Flow: Advancing RGB-to-RAW Image Reconstruction with Deterministic Latent Flow Matching | [阅读报告（含完整方法与全部图表）](ISP%E4%B8%8E%E5%99%AA%E5%A3%B0%E5%BB%BA%E6%A8%A1/RAW-Flow-%20Advancing%20RGB-to-RAW%20Image%20Reconstruction%20with%20Deterministic%20Latent%20Flow%20Matching_AAAI2026/RAW-Flow-%20Advancing%20RGB-to-RAW%20Image%20Reconstruction%20with%20Deterministic%20Latent%20Flow%20Matching_AAAI2026.md) | [简要总结](ISP%E4%B8%8E%E5%99%AA%E5%A3%B0%E5%BB%BA%E6%A8%A1/RAW-Flow-%20Advancing%20RGB-to-RAW%20Image%20Reconstruction%20with%20Deterministic%20Latent%20Flow%20Matching_AAAI2026/RAW-Flow-%20Advancing%20RGB-to-RAW%20Image%20Reconstruction%20with%20Deterministic%20Latent%20Flow%20Matching_AAAI2026_sample.md) |
+
+
+### 大模型后训练
+
+| 论文 | 完整报告 | 简要总结 |
+| --- | --- | --- |
+| Unveiling the Secret Recipe: A Guide for Supervised Fine-Tuning Small LLMs | [阅读报告（含混合方式、batch、学习率、调度与全部图表）](%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%90%8E%E8%AE%AD%E7%BB%83/Unveiling%20the%20Secret%20Recipe-%20A%20Guide%20for%20Supervised%20Fine-Tuning%20Small%20LLMs_ICLR2025/Unveiling%20the%20Secret%20Recipe-%20A%20Guide%20for%20Supervised%20Fine-Tuning%20Small%20LLMs_ICLR2025.md) | [简要总结](%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%90%8E%E8%AE%AD%E7%BB%83/Unveiling%20the%20Secret%20Recipe-%20A%20Guide%20for%20Supervised%20Fine-Tuning%20Small%20LLMs_ICLR2025/Unveiling%20the%20Secret%20Recipe-%20A%20Guide%20for%20Supervised%20Fine-Tuning%20Small%20LLMs_ICLR2025_sample.md) |
+| On the Generalization of SFT: A Reinforcement Learning Perspective with Reward Rectification | [阅读报告（含权重机制、适用边界及全部图表）](%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%90%8E%E8%AE%AD%E7%BB%83/On%20the%20Generalization%20of%20SFT-%20A%20Reinforcement%20Learning%20Perspective%20with%20Reward%20Rectification_ICLR2026/On%20the%20Generalization%20of%20SFT-%20A%20Reinforcement%20Learning%20Perspective%20with%20Reward%20Rectification_ICLR2026.md) | [简要总结](%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%90%8E%E8%AE%AD%E7%BB%83/On%20the%20Generalization%20of%20SFT-%20A%20Reinforcement%20Learning%20Perspective%20with%20Reward%20Rectification_ICLR2026/On%20the%20Generalization%20of%20SFT-%20A%20Reinforcement%20Learning%20Perspective%20with%20Reward%20Rectification_ICLR2026_sample.md) |
+| Self-Play Fine-Tuning Converts Weak Language Models to Strong Language Models | [阅读报告（含 SPIN 与 SFT 对比及全部图表）](%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%90%8E%E8%AE%AD%E7%BB%83/Self-Play%20Fine-Tuning%20Converts%20Weak%20Language%20Models%20to%20Strong%20Language%20Models_ICML2024/Self-Play%20Fine-Tuning%20Converts%20Weak%20Language%20Models%20to%20Strong%20Language%20Models_ICML2024.md) | [简要总结](%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%90%8E%E8%AE%AD%E7%BB%83/Self-Play%20Fine-Tuning%20Converts%20Weak%20Language%20Models%20to%20Strong%20Language%20Models_ICML2024/Self-Play%20Fine-Tuning%20Converts%20Weak%20Language%20Models%20to%20Strong%20Language%20Models_ICML2024_sample.md) |
+| The Flan Collection: Designing Data and Methods for Effective Instruction Tuning | [阅读报告（含混合提示训练详解及全部图表）](%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%90%8E%E8%AE%AD%E7%BB%83/The%20Flan%20Collection-%20Designing%20Data%20and%20Methods%20for%20Effective%20Instruction%20Tuning_ICML2023/The%20Flan%20Collection-%20Designing%20Data%20and%20Methods%20for%20Effective%20Instruction%20Tuning_ICML2023.md) | [简要总结](%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%90%8E%E8%AE%AD%E7%BB%83/The%20Flan%20Collection-%20Designing%20Data%20and%20Methods%20for%20Effective%20Instruction%20Tuning_ICML2023/The%20Flan%20Collection-%20Designing%20Data%20and%20Methods%20for%20Effective%20Instruction%20Tuning_ICML2023_sample.md) |
+| Finetuning with Sampling: SFT Learns Better Than You Think | [阅读报告（含采样、评分与截断策略详解）](%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%90%8E%E8%AE%AD%E7%BB%83/Finetuning%20with%20Sampling-%20SFT%20Learns%20Better%20Than%20You%20Think_NeurIPS2026/Finetuning%20with%20Sampling-%20SFT%20Learns%20Better%20Than%20You%20Think_NeurIPS2026.md) | [简要总结](%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%90%8E%E8%AE%AD%E7%BB%83/Finetuning%20with%20Sampling-%20SFT%20Learns%20Better%20Than%20You%20Think_NeurIPS2026/Finetuning%20with%20Sampling-%20SFT%20Learns%20Better%20Than%20You%20Think_NeurIPS2026_sample.md) |
+| Regress, Don’t Guess — A Regression-like Loss on Number Tokens for Language Models | [阅读报告（含多位数字与距离压缩详解）](%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%90%8E%E8%AE%AD%E7%BB%83/Regress%2C%20Don%27t%20Guess%20--%20A%20Regression-like%20Loss%20on%20Number%20Tokens%20for%20Language%20Models_ICML2025/Regress%2C%20Don%27t%20Guess%20--%20A%20Regression-like%20Loss%20on%20Number%20Tokens%20for%20Language%20Models_ICML2025.md) | [简要总结](%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%90%8E%E8%AE%AD%E7%BB%83/Regress%2C%20Don%27t%20Guess%20--%20A%20Regression-like%20Loss%20on%20Number%20Tokens%20for%20Language%20Models_ICML2025/Regress%2C%20Don%27t%20Guess%20--%20A%20Regression-like%20Loss%20on%20Number%20Tokens%20for%20Language%20Models_ICML2025_sample.md) |
+| Entropic Distribution Matching in Supervised Fine-tuning of LLMs: Less Overfitting and Better Diversity | [阅读报告（含完整方法推导、显存分析、ms-swift 接入及全部图表）](%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%90%8E%E8%AE%AD%E7%BB%83/Entropic%20Distribution%20Matching%20in%20Supervised%20Fine-tuning%20of%20LLMs-%20Less%20Overfitting%20and%20Better%20Diversity_ICLR2025/Entropic%20Distribution%20Matching%20in%20Supervised%20Fine-tuning%20of%20LLMs-%20Less%20Overfitting%20and%20Better%20Diversity_ICLR2025.md) | [简要总结](%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%90%8E%E8%AE%AD%E7%BB%83/Entropic%20Distribution%20Matching%20in%20Supervised%20Fine-tuning%20of%20LLMs-%20Less%20Overfitting%20and%20Better%20Diversity_ICLR2025/Entropic%20Distribution%20Matching%20in%20Supervised%20Fine-tuning%20of%20LLMs-%20Less%20Overfitting%20and%20Better%20Diversity_ICLR2025_sample.md) |
+
+
+### 大模型智能体
+
+| 论文 | 完整报告 | 简要总结 |
+| --- | --- | --- |
+| SimpleMem: Efficient Lifelong Memory for LLM Agents | [阅读报告（含完整方法、代码流程、Prompt 与全部图表）](%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%99%BA%E8%83%BD%E4%BD%93/SimpleMem-%20Efficient%20Lifelong%20Memory%20for%20LLM%20Agents_ICML2026/SimpleMem-%20Efficient%20Lifelong%20Memory%20for%20LLM%20Agents_ICML2026.md) | [简要总结](%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%99%BA%E8%83%BD%E4%BD%93/SimpleMem-%20Efficient%20Lifelong%20Memory%20for%20LLM%20Agents_ICML2026/SimpleMem-%20Efficient%20Lifelong%20Memory%20for%20LLM%20Agents_ICML2026_sample.md) |
+
 ## 其他分类
 
 以下分类目录已建立，但目前尚未整理出 Markdown 阅读报告：
 
-- [低光成像](低光成像/)
 - [目标检测](目标检测/)
 - [ISP 与噪声建模](ISP与噪声建模/)
 
