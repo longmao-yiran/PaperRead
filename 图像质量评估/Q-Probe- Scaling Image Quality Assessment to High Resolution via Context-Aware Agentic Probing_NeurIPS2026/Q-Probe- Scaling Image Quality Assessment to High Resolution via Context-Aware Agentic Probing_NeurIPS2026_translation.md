@@ -89,7 +89,7 @@ $$
 式 (3) 中，排序奖励在真值偏好方向概率增大时相应提高，支持细粒度质量排序。最大化 GRPO 目标以稳定训练：
 
 $$
-\mathcal{J}(\theta)=\mathbb{E}\left[\min\left(\frac{\pi_\theta}{\pi_{\mathrm{old}}}A_k,\operatorname{clip}\left(\frac{\pi_\theta}{\pi_{\mathrm{old}}},1-\epsilon,1+\epsilon\right)A_k\right)-\beta D_{\mathrm{KL}}(\pi_\theta\|\pi_{\mathrm{ref}})\right]
+\mathcal{J}(\theta)=\mathbb{E}\left[\min\left(\frac{\pi_\theta}{\pi_{\mathrm{old}}}A_k,\mathrm{clip}\left(\frac{\pi_\theta}{\pi_{\mathrm{old}}},1-\epsilon,1+\epsilon\right)A_k\right)-\beta D_{\mathrm{KL}}(\pi_\theta\|\pi_{\mathrm{ref}})\right]
 $$
 
 式 (4) 中，πθ 和 πold 为当前、上一轮策略，Aₖ 是奖励算出的优势，ε 控制策略更新的裁剪范围，πref 是参考策略，通常取初始 SFT 模型；β 控制 KL 散度惩罚强度。这一步使全局图像质量理解更接近人类 MOS 机制。
@@ -117,7 +117,7 @@ $$
 式 (6) 中，sₚᵣₑ𝒹 为预测分数，sₘₒₛ 为人工 MOS 真值，τ 是控制奖励对误差敏感性的温度。
 
 $$
-R_{\mathrm{loc}}=\mathbb{I}(\mathrm{has\_defect})\cdot\operatorname{IoU}(B_{\mathrm{pred}},B_{\mathrm{gt}})
+R_{\mathrm{loc}}=\mathbb{I}(\mathrm{has\_defect})\cdot\mathrm{IoU}(B_{\mathrm{pred}},B_{\mathrm{gt}})
 $$
 
 式 (7) 中，𝕀 为指示函数，图中存在缺陷时为 1；IoU 计算预测裁框 Bₚᵣₑ𝒹 和真实退化框 B𝓰ₜ 的交并比。该奖励激励模型捕捉退化并准确调用工具进行区域放大。
@@ -277,7 +277,7 @@ SFT 轨迹既要沿合理的逻辑抵达人工真值，又不能让模型知道�
 3. **动态执行工具。** 解析器以正则表达式监测流式输出；检测到 crop_image_normalized 后暂停文本生成，执行裁图：
 
 $$
-I_{\mathrm{crop}}=\operatorname{Crop}(I_{\mathrm{global}},[x_1,y_1,x_2,y_2])
+I_{\mathrm{crop}}=\mathrm{Crop}(I_{\mathrm{global}},[x_1,y_1,x_2,y_2])
 $$
 
 式 (9) 中，Iglobal 是高分辨率源图，Icrop 为通过归一化边框坐标取得的局部图，裁切在原始像素上实现，不使用缩小后的视觉 token，以尽量保持清晰度。

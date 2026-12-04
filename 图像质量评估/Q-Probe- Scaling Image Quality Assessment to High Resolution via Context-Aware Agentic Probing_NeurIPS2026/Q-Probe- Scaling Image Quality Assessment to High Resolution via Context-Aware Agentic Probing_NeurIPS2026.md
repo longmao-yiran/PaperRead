@@ -94,7 +94,7 @@ $$
 πθ 是当前策略，πₒₗ𝒹 是生成当前训练样本的旧策略；r 衡量策略更新相对旧策略的变化。GRPO 目标为：
 
 $$
-\mathcal{J}(\theta)=\mathbb{E}\big[\min(rA_k,\operatorname{clip}(r,1-\epsilon,1+\epsilon)A_k)-\beta D_{\mathrm{KL}}(\pi_\theta\Vert\pi_{\mathrm{ref}})\big]
+\mathcal{J}(\theta)=\mathbb{E}\big[\min(rA_k,\mathrm{clip}(r,1-\epsilon,1+\epsilon)A_k)-\beta D_{\mathrm{KL}}(\pi_\theta\Vert\pi_{\mathrm{ref}})\big]
 $$
 
 Aₖ 是相对组内样本的奖励优势；ε 是裁剪阈值；πᵣₑ𝒻 是参考策略，β 是 KL 惩罚权重；Dₖₗ 限制策略远离参考模型。最大化目标使有利于人类排序的响应更可能被生成，同时约束每次更新幅度。论文报告 Pre-RL 的生成数为 6、ε 为 0.2，AdamW 学习率为 1e-6，训练使用 8 张 A100 80GB。附录 F.1 说明直接用 SFT 做预对齐虽在部分常规集有效，在高分辨率 Vista 上的阶段一结果却弱于成对 Pre-RL。
@@ -132,7 +132,7 @@ $$
 sₚᵣₑ𝒹 是输出分，sₘₒₛ 是参考主观分，τ 控制误差的敏感度，论文附录取 1.0；Rₐ꜀꜀ 在分数完全匹配时达到 1。
 
 $$
-R_{\mathrm{loc}}=\mathbb{I}(\mathrm{has\_defect})\operatorname{IoU}(B_{\mathrm{pred}},B_{\mathrm{gt}})
+R_{\mathrm{loc}}=\mathbb{I}(\mathrm{has\_defect})\mathrm{IoU}(B_{\mathrm{pred}},B_{\mathrm{gt}})
 $$
 
 Bₚᵣₑ𝒹 是工具裁框，B𝓰ₜ 是标注缺陷框，IoU 是交并比；指示函数在存在目标缺陷时为 1。Rₗₒ꜀ 在有缺陷的图中奖励更接近真值位置；无缺陷时该项为零，不等价于直接惩罚多余工具调用。论文没有完整写明多缺陷、多次裁框如何配对和汇总。
@@ -149,7 +149,7 @@ $$
 2. **提出疑点并调用工具**：如果仅看全局无法确认，模型生成带归一化坐标的 <code>&lt;tool_call&gt;</code>。程序检测到 <code>crop_image_normalized</code> 请求便暂停当前生成，把坐标映射到**原始高分辨率图像**，而不是放大已缩小的视觉输入。
 
 $$
-I_{\mathrm{crop}}=\operatorname{Crop}(I_{\mathrm{global}},[x_1,y_1,x_2,y_2])
+I_{\mathrm{crop}}=\mathrm{Crop}(I_{\mathrm{global}},[x_1,y_1,x_2,y_2])
 $$
 
 I𝓰ₗₒᵦₐₗ 在执行工具时对应原始图像，I꜀ᵣₒₚ 是送回模型的局部内容；x₁、y₁、x₂、y₂ 是归一化的左上、右下坐标。原图裁剪让模型取得此前全局编码可能丢失的像素证据。
